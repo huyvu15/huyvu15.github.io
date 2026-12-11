@@ -6,7 +6,7 @@
   <link href="https://huyvu15.github.io/atom.xml" rel="self"/>
   
   <link href="https://huyvu15.github.io/"/>
-  <updated>2026-11-07T16:30:54.635Z</updated>
+  <updated>2026-12-09T05:49:56.508Z</updated>
   <id>https://huyvu15.github.io/</id>
   
   <author>
@@ -15,6 +15,37 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>Tôi đến Đà Nẵng ngày mưa gió</title>
+    <link href="https://huyvu15.github.io/posts/danang"/>
+    <id>https://huyvu15.github.io/posts/danang</id>
+    <published>2026-12-05T04:35:12.000Z</published>
+    <updated>2026-12-09T05:49:56.508Z</updated>
+    
+    
+      
+      
+        
+        
+    <summary type="html">&lt;h1 id=&quot;Toi-di&quot;&gt;&lt;a href=&quot;#Toi-di&quot; class=&quot;headerlink&quot; title=&quot;Tôi đi&quot;&gt;&lt;/a&gt;Tôi đi&lt;/h1&gt;&lt;p&gt;Xin chào, tôi là Glutis. Trong năm tôi vẫn muốn dành</summary>
+        
+      
+    
+    
+    
+    <category term="Sharing" scheme="https://huyvu15.github.io/categories/Sharing/"/>
+    
+    
+    <category term="Du lịch" scheme="https://huyvu15.github.io/tags/Du-lich/"/>
+    
+    <category term="Chiêm nghiệm" scheme="https://huyvu15.github.io/tags/Chiem-nghiem/"/>
+    
+    <category term="Công việc" scheme="https://huyvu15.github.io/tags/Cong-viec/"/>
+    
+    <category term="Những ngày thảnh thơi" scheme="https://huyvu15.github.io/tags/Nhung-ngay-thanh-thoi/"/>
+    
+  </entry>
   
   <entry>
     <title>Sao đâu cũng có bottleneck vậy?</title>
@@ -658,42 +689,6 @@
     <category term="CV" scheme="https://huyvu15.github.io/tags/CV/"/>
     
     <category term="Conputer Vision" scheme="https://huyvu15.github.io/tags/Conputer-Vision/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>Lý thuyết hệ thống phân tán</title>
-    <link href="https://huyvu15.github.io/posts/1r6d3vbf"/>
-    <id>https://huyvu15.github.io/posts/1r6d3vbf</id>
-    <published>2025-01-11T17:15:12.000Z</published>
-    <updated>2026-02-10T16:12:40.422Z</updated>
-    
-    
-      
-      
-        
-        
-    <summary type="html">&lt;h1 id=&quot;trước-tiên&quot;&gt;Trước tiên&lt;/h1&gt;
-&lt;p&gt;Mình là Glutis, sinh viên ngành toán tại Hust, kỳ vừa rồi mình vừa học xong học phần hệ thống phân</summary>
-        
-      
-    
-    
-    
-    <category term="Kiến thức" scheme="https://huyvu15.github.io/categories/Kien-thuc/"/>
-    
-    
-    <category term="Insights" scheme="https://huyvu15.github.io/tags/Insights/"/>
-    
-    <category term="Hadoop" scheme="https://huyvu15.github.io/tags/Hadoop/"/>
-    
-    <category term="Cloud Native" scheme="https://huyvu15.github.io/tags/Cloud-Native/"/>
-    
-    <category term="Điện toán đám mây" scheme="https://huyvu15.github.io/tags/Dien-toan-dam-may/"/>
-    
-    <category term="ToanTin" scheme="https://huyvu15.github.io/tags/ToanTin/"/>
-    
-    <category term="Distributed system" scheme="https://huyvu15.github.io/tags/Distributed-system/"/>
     
   </entry>
   
