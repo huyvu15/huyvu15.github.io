@@ -6,7 +6,7 @@
   <link href="https://huyvu15.github.io/atom.xml" rel="self"/>
   
   <link href="https://huyvu15.github.io/"/>
-  <updated>2026-12-12T02:50:26.007Z</updated>
+  <updated>2026-12-13T05:53:58.716Z</updated>
   <id>https://huyvu15.github.io/</id>
   
   <author>
@@ -17,11 +17,11 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
-    <title>Tôi đến Đà Nẵng ngày nắng nhẹ</title>
+    <title>Đến Đà Nẵng ngày nắng nhẹ</title>
     <link href="https://huyvu15.github.io/posts/danang"/>
     <id>https://huyvu15.github.io/posts/danang</id>
     <published>2026-12-05T04:35:12.000Z</published>
-    <updated>2026-12-12T02:50:26.007Z</updated>
+    <updated>2026-12-13T05:53:58.716Z</updated>
     
     
       
@@ -39,6 +39,8 @@
     
     
     <category term="Du lịch" scheme="https://huyvu15.github.io/tags/Du-lich/"/>
+    
+    <category term="Có sử dụng AI" scheme="https://huyvu15.github.io/tags/Co-su-dung-AI/"/>
     
     <category term="Chiêm nghiệm" scheme="https://huyvu15.github.io/tags/Chiem-nghiem/"/>
     
@@ -549,7 +551,7 @@
     <link href="https://huyvu15.github.io/posts/1rbd1111"/>
     <id>https://huyvu15.github.io/posts/1rbd1111</id>
     <published>2025-07-29T08:35:12.000Z</published>
-    <updated>2026-02-10T06:51:53.118Z</updated>
+    <updated>2026-12-13T05:46:19.940Z</updated>
     
     
       
@@ -588,7 +590,7 @@
     <link href="https://huyvu15.github.io/posts/1r6drrbf"/>
     <id>https://huyvu15.github.io/posts/1r6drrbf</id>
     <published>2025-07-16T15:35:12.000Z</published>
-    <updated>2026-03-05T16:21:18.956Z</updated>
+    <updated>2026-12-13T05:46:19.938Z</updated>
     
     
       
@@ -596,8 +598,8 @@
         
         
     <summary type="html">&lt;h1 id=&quot;mở-đầu&quot;&gt;Mở đầu&lt;/h1&gt;
-&lt;p&gt;&lt;img src=&quot;https://www.ekon.es/wp-content/uploads/2021/08/on-premise-vs-cloud.jpg&quot; alt=&quot;&quot;&gt;&lt;/p&gt;
-&lt;p&gt;Khi bắt đầu</summary>
+&lt;p&gt;&lt;img src=&quot;/img/minh-hoa/iam.png&quot; alt=&quot;Quản lý quyền truy cập&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Khi bắt đầu khám phá AWS, nhiều người</summary>
         
       
     

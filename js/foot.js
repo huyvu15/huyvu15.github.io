@@ -17,12 +17,40 @@ function renderGlutisFooter() {
         '<h2>&#272;&#259;ng k&yacute; nh&#7853;n b&#7843;n tin</h2>',
         '<p>Nh&#7853;n nh&#7919;ng b&agrave;i vi&#7871;t m&#7899;i nh&#7845;t v&agrave; n&#7897;i dung &#273;&#7863;c bi&#7879;t g&#7917;i th&#7859;ng &#273;&#7871;n email c&#7911;a b&#7841;n.</p>',
       '</div>',
-      '<form class="glutis-message-form" action="/Glutis_Subscribe/" method="get">',
+      '<form class="glutis-message-form" action="https://script.google.com/macros/s/AKfycbwrXSwI_BFfBgx4mDC9goLph9cKTn5VPzJXn9oUxOYlDO_RIXgN94IrwlCjW3B-4YWG/exec" method="post">',
         '<input type="email" name="email" placeholder="Nh&#7853;p email c&#7911;a b&#7841;n..." aria-label="Email" required>',
         '<button type="submit">&#272;&#259;ng k&yacute; ngay <i class="fas fa-paper-plane"></i></button>',
       '</form>',
-    '</div>'
+    '</div>',
+    '<div role="status" style="text-align:center"></div>'
   ].join('');
+  const form = messageSection.querySelector('form');
+  const status = messageSection.querySelector('[role="status"]');
+  const button = form.querySelector('button');
+  const input = form.elements.email;
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    input.readOnly = true;
+    status.textContent = 'Đang gửi…';
+    try {
+      // Apps Script returns an opaque response, so storage cannot be confirmed here.
+      await fetch(form.action, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: new FormData(form),
+        signal: AbortSignal.timeout(20000)
+      });
+      status.textContent = 'Đã gửi yêu cầu đăng ký.';
+      form.reset();
+    } catch {
+      status.textContent = 'Chưa gửi được yêu cầu. Vui lòng thử lại.';
+    } finally {
+      button.disabled = false;
+      input.readOnly = false;
+    }
+  });
   footer.parentNode.insertBefore(messageSection, footer);
 
   footer.id = 'footer';
@@ -74,8 +102,62 @@ document.addEventListener('pjax:complete', renderGlutisFooter);
 
 function refineHomeLayout() {
   const search = document.querySelector('.home-feed-search');
-  if (!search || search.dataset.ready) return;
+  const feed = document.getElementById('recent-posts');
+  if (!feed || !search || search.dataset.ready) return;
   search.dataset.ready = 'true';
+  const projects = document.querySelector('#nav .menus_item > a.group');
+  if (projects && projects.nextElementSibling?.matches('.menus_item_child')) {
+    const menu = projects.nextElementSibling;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'site-page group';
+    toggle.append(...projects.childNodes);
+    menu.id = 'journal-projects';
+    toggle.setAttribute('aria-controls', menu.id);
+    const expand = open => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    };
+    expand(false);
+    projects.replaceWith(toggle);
+    toggle.addEventListener('click', () => expand(menu.hidden));
+    toggle.parentElement.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        expand(false);
+        toggle.focus();
+      }
+    });
+  }
+  const menus = document.querySelector('#nav #menus');
+  if (menus) {
+    menus.before(search);
+    search.querySelector('span').textContent = 'Tìm kiếm';
+  }
+  const nav = feed.querySelector('.journal-topics');
+  const cards = feed.querySelector('.topic-cards');
+  if (nav && cards) {
+    const original = document.createDocumentFragment();
+    nav.addEventListener('click', event => {
+      const button = event.target.closest('button[data-topic]');
+      if (!button || button.getAttribute('aria-pressed') === 'true') return;
+      const topic = button.dataset.topic;
+      for (const item of nav.querySelectorAll('button')) {
+        item.setAttribute('aria-pressed', String(item === button));
+      }
+      if (!original.childNodes.length) {
+        while (cards.nextSibling) original.append(cards.nextSibling);
+      } else {
+        while (cards.nextSibling) cards.nextSibling.remove();
+      }
+      if (!topic) {
+        feed.append(original);
+        return;
+      }
+      for (const entry of cards.content.children) {
+        if (entry.dataset.tags.split('|').includes(topic)) feed.append(entry.cloneNode(true));
+      }
+    });
+  }
   search.addEventListener('click', () => document.querySelector('#search-button a')?.click());
   if (/Mac|iPhone|iPad/.test(navigator.platform)) search.querySelector('kbd').textContent = '⌘ K';
   document.querySelector('[data-sidebar-theme]')?.addEventListener('click', () => {
